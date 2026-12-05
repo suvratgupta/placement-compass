@@ -1,0 +1,11 @@
+.venv/
+venv/
+__pycache__/
+*.pyc
+history.db
+history.db-*
+static_backup/
+templates_backup/
+.env
+.env.*
+.vscode/
