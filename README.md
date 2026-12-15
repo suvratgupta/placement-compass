@@ -1,34 +1,174 @@
+
 # Student Placement Prediction Using Machine Learning
+
 ## 🚀 Live Demo
 
 **Live Project:** [Open Placement Compass](https://placement-compass.onrender.com/)
 
 **Hosting Platform:** Render
 
-**Deployment Status:** Successfully Deployed ---
+**Deployment Status:** Successfully Deployed
+
+---
 
 ## Project Overview
-Placement Compass is a local academic demonstration, not a real hiring tool. Dataset: 1,500 synthetic records generated with a fixed seed; no real student information. Six classifiers, five-fold cross-validation, held-out test evaluation, SQLite prediction history, CSV export and downloadable text reports.
+
+Placement Compass is a machine learning-based academic project designed to estimate student placement readiness, identify skill gaps and provide personalized recommendations.
+
+The project uses 1,500 synthetic student records and compares six machine learning algorithms. It is an academic demonstration, not a real hiring decision tool.
+
+## Key Features
+
+- Student placement prediction
+- Detailed academic and skill assessment
+- Placement probability estimation
+- Personalized career recommendations
+- Interactive analytics dashboard
+- Machine learning algorithm comparison
+- Downloadable prediction reports
+- Local prediction history and CSV export
+- Public cloud deployment
+
+## Model Performance
+
+| Parameter | Result |
+|---|---|
+| Dataset Size | 1,500 synthetic records |
+| ML Algorithms | 6 |
+| Selected Model | Logistic Regression |
+| Test Accuracy | 70.7% |
+| Cross-validation AUC | 80.6% |
+| Precision | 70.4% |
+| Recall | 71.3% |
+| F1 Score | 70.9% |
+| Test AUC | 77.3% |
+
+## Technologies Used
+
+### Frontend
+- HTML5
+- CSS3
+- JavaScript
+
+### Backend and Machine Learning
+- Python
+- Scikit-learn
+- Pandas
+- NumPy
+- Joblib
+- SQLite (local mode)
+
+### Deployment
+- Git
+- GitHub
+- Render
+
+## Machine Learning Algorithms
+
+1. Logistic Regression
+2. Decision Tree
+3. Random Forest
+4. K-Nearest Neighbors (KNN)
+5. Support Vector Machine (SVM)
+6. Naive Bayes
 
 ## Run on Windows (VS Code)
-Install Python 3.11 or 3.12. Extract the ZIP and open this folder in VS Code. In its terminal:
+
+Install Python 3.11 or 3.12. Download or clone the repository and open the project folder in VS Code.
+
+Run the following commands:
 
 ```powershell
-python -m venv .venv
+py -m venv .venv
 .venv\Scripts\python.exe -m pip install -r requirements.txt
 .venv\Scripts\python.exe train_model.py
 .venv\Scripts\python.exe app.py
 ```
-Open http://127.0.0.1:5000 in your browser. Stop with Ctrl+C. Click Predict > Load sample > Predict placement. The included model is already trained; retraining is recommended on your computer to avoid version mismatch.
 
-## Architecture
-Browser HTML/CSS/JS → local Python HTTP server → validation → trained scikit-learn pipeline → prediction + rule-based recommendations → SQLite. Training reads dataset/students.csv, tunes six algorithms and writes model.joblib and metrics.json. Only training folds fit preprocessing. Selection uses CV ROC-AUC, not test performance. History stays in history.db locally. Delete history records using the website.
+Open http://127.0.0.1:5000 in your browser.
 
-## Dataset
-All scores are 0–100 except CGPA (0–10); internships 0–10; projects, certifications, backlogs 0–20. Target placed=1 or 0. Synthetic outcomes are sampled from a logistic function with noise. The model only learns simulated relationships. No claims of real employment accuracy or fairness are justified. For real research, obtain consented, representative data and validate on future cohorts. The built-in server is local-only and not production-hardened. Do not expose it publicly.
+Click Predict > Load sample > Predict placement.
 
-## Files
-train_model.py: data generation/training; app.py: API and local server; templates/index.html: UI; static: styles and JS; models: model and metrics; tests: backend integration test; PROJECT_NOTES.md: academic write-up and viva notes.
+Press Ctrl+C to stop the local server.
 
-## Tests
-Run `python -m unittest discover -s tests` from project root. The tests use a temporary database.
+## System Architecture
+
+Browser (HTML/CSS/JavaScript)
+→ Python HTTP Server
+→ Input Validation
+→ Trained Machine Learning Pipeline
+→ Placement Prediction
+→ Personalized Recommendations
+
+Training uses five-fold cross-validation and held-out test evaluation. Model selection is based on cross-validation ROC-AUC.
+
+## Project Structure
+
+```text
+StudentPlacement/
+├── dataset/
+│   └── students.csv
+├── models/
+│   ├── model.joblib
+│   └── metrics.json
+├── static/
+│   ├── app.js
+│   └── style.css
+├── templates/
+│   └── index.html
+├── tests/
+│   └── test_app.py
+├── app.py
+├── train_model.py
+├── run_project.py
+├── requirements.txt
+├── PROJECT_NOTES.md
+├── README.md
+└── .gitignore
+```
+
+## Dataset and Privacy
+
+The dataset contains 1,500 synthetic student records generated using a fixed random seed. No real student records are included in the training dataset.
+
+Prediction history storage and history CSV export are disabled in the public demo for privacy. These features remain available in local mode.
+
+The model learns simulated relationships and does not guarantee actual employment outcomes. The application is not production-hardened.
+
+## Testing
+
+Run the following command from the project directory:
+
+```powershell
+python -m unittest discover -s tests
+```
+
+The tests use a temporary database.
+
+## Cloud Deployment
+
+The application is deployed using Render.
+
+Build command:
+
+```bash
+pip install -r requirements.txt && python train_model.py
+```
+
+Start command:
+
+```bash
+python app.py
+```
+
+The free hosting instance may take additional time to respond after inactivity.
+
+## Developer
+
+**Suvrat Gupta**
+
+GitHub: https://github.com/suvratgupta
+
+---
+
+Academic demonstration | Machine Learning | Student Placement Prediction
