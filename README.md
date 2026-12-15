@@ -1,4 +1,13 @@
 # Student Placement Prediction Using Machine Learning
+## 🚀 Live Demo
+
+**Live Project:** [Open Placement Compass](https://placement-compass.onrender.com/)
+
+**Hosting Platform:** Render
+
+**Deployment Status:** Successfully Deployed ---
+
+## Project Overview
 Placement Compass is a local academic demonstration, not a real hiring tool. Dataset: 1,500 synthetic records generated with a fixed seed; no real student information. Six classifiers, five-fold cross-validation, held-out test evaluation, SQLite prediction history, CSV export and downloadable text reports.
 
 ## Run on Windows (VS Code)
